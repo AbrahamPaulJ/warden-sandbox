@@ -24,7 +24,13 @@ def format_due(stamp: str, tz: str = "UTC") -> str:
 
 
 def days_left(stamp: str, now: datetime) -> int:
-    """Whole days from `now` until the deadline (negative once it has passed)."""
+    """Whole days from `now` until the deadline (negative once it has passed).
+
+    >>> from datetime import datetime, timezone
+    >>> now = datetime(2026, 11, 28, 18, 0, tzinfo=timezone.utc)
+    >>> days_left("2026-11-30T18:00:00Z", now)
+    2
+    """
     delta = parse_utc(stamp) - now.astimezone(timezone.utc)
     return delta // timedelta(days=1)
 
